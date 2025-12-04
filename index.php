@@ -1,9 +1,12 @@
 <?php
-include 'config.php';
+require 'config.php';
+require 'auth.php';
+
 include 'header.php';
 
 $sl = 1;
 $result = $conn->query("SELECT * FROM user ORDER BY name ASC");
+
 ?>
 
     <h2 class="mb-4 text-center">Registered Users</h2>

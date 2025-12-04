@@ -15,7 +15,13 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="create.php">Add User</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="create.php">+ Add User</a></li>
+                <li class="nav-item nav-link text-white"><?= isset($_SESSION['user_name']) ? $_SESSION['user_name'] : "Guest"; ?></li>
+                <?php if(isset($_SESSION['user_name'])): ?>
+                    <li class="nav-item"><a class="nav-link text-white" href="logout.php">Logout</a></li>
+                <?php else: ?>
+                    <li class="nav-item"><a class="nav-link text-white" href="login.php">Login</a></li>
+                <?php endif; ?>
             </ul>
         </div>
     </div>

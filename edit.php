@@ -1,5 +1,6 @@
 <?php
-include 'config.php';
+require 'config.php';
+require 'auth.php';
 include 'header.php';
 
 $slug = $_GET['slug'];
