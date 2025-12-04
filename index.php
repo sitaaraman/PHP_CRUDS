@@ -2,6 +2,7 @@
 include 'config.php';
 include 'header.php';
 
+$sl = 1;
 $result = $conn->query("SELECT * FROM user ORDER BY name ASC");
 ?>
 
@@ -9,7 +10,7 @@ $result = $conn->query("SELECT * FROM user ORDER BY name ASC");
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
             <tr>
-                <th>ID</th>
+                <th>Sl No.</th>
                 <th>User Name</th>
                 <th>Slug</th>
                 <th>Email</th>
@@ -20,12 +21,12 @@ $result = $conn->query("SELECT * FROM user ORDER BY name ASC");
         <tbody>
         <?php while($row = $result->fetch_assoc()): ?>
             <tr>
-                <td><?= $row['id']; ?></td>
+                <td><?= $sl++; ?></td>
                 <td><?= $row['name']; ?></td>
                 <td><?= $row['slug']; ?></td>
                 <td><?= $row['email']; ?></td>
                 <td>
-                    <img src="profile/<?= $row['profile']; ?>" width="50" height="50" class="rounded-circle">
+                    <img src="profile/<?= $row['profile']; ?>" width="50" height="50" class="rounded-circle img-fluid d-block mx-auto">
                 </td>
                 <td>
                     <a href="edit.php?slug=<?= $row['slug']; ?>" class="btn btn-warning btn-sm">Edit</a>
